@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   BASE
+========================= */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    /* 💛 BRIGHT YELLOW BASE */
+    @apply bg-[#fff9db] text-slate-800 font-body;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-[#ffe97a];
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-yellow-500 rounded-full;
+  }
+}
+
+/* =========================
+   COMPONENTS
+========================= */
+@layer components {
+
+  /* 💛 glass */
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-yellow-200;
+  }
+
+  .glass-dark {
+    @apply bg-yellow-50/60 backdrop-blur-md border border-yellow-300;
+  }
+
+  /* ✨ glow text */
+  .glow-text {
+    text-shadow: 0 0 25px rgba(250, 204, 21, 0.7);
+  }
+
+  /* 💛 gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-600 bg-clip-text text-transparent;
+  }
+
+  /* 🚀 primary button */
+  .btn-primary {
+    @apply px-6 py-3 text-white font-semibold rounded-xl
+           bg-gradient-to-r from-yellow-400 via-yellow-500 to-amber-500
+           transition-all duration-200 shadow-lg shadow-yellow-200
+           hover:shadow-yellow-300 hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  /* secondary button */
+  .btn-secondary {
+    @apply px-6 py-3 glass text-slate-800 font-semibold rounded-xl
+           transition-all duration-200 hover:bg-white/90 hover:-translate-y-0.5;
+  }
+
+  /* input */
+  .input-field {
+    @apply w-full bg-white border border-yellow-200 rounded-xl px-4 py-3 text-slate-800
+           placeholder-slate-400 focus:outline-none focus:border-yellow-500 focus:ring-2
+           focus:ring-yellow-300/60 transition-all duration-200 font-body;
+  }
+
+  /* card */
+  .card {
+    @apply glass rounded-2xl p-6 transition-all duration-300 hover:border-yellow-300;
+  }
+}
+
+/* =========================
+   💛 BRIGHT YELLOW ANIMATED BACKGROUND
+========================= */
+.mesh-bg {
+  background: linear-gradient(
+    120deg,
+    #fff9db,
+    #fff3b0,
+    #fff8cc,
+    #fff1a8
+  );
+  background-size: 300% 300%;
+  animation: yellowShift 10s ease infinite;
+  position: relative;
+  overflow: hidden;
+}
+
+/* glowing yellow blobs */
+.mesh-bg::before,
+.mesh-bg::after {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.55;
+  z-index: 0;
+  animation: floatGlow 12s ease-in-out infinite;
+}
+
+.mesh-bg::before {
+  background: rgba(250, 204, 21, 0.35); /* yellow */
+  top: 10%;
+  left: 10%;
+}
+
+.mesh-bg::after {
+  background: rgba(245, 158, 11, 0.25); /* amber */
+  bottom: 10%;
+  right: 10%;
+  animation-delay: 2s;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes yellowShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes floatGlow {
+  0% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-30px) scale(1.1); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+/* =========================
+   UI EFFECTS
+========================= */
+
+.slide-card {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+.slide-card:hover {
+  transform: translateY(-6px) scale(1.03);
+}
+
+/* loading dots */
+.loading-dots span {
+  animation: blink 1.4s infinite;
+  display: inline-block;
+}
+
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0; }
+  40% { opacity: 1; }
+}
+
+/* =========================
+   YELLOW BADGES
+========================= */
+.niche-healthcare { @apply bg-yellow-100 text-yellow-700 border-yellow-300; }
+.niche-finance { @apply bg-amber-100 text-amber-700 border-amber-300; }
+.niche-food { @apply bg-yellow-50 text-yellow-700 border-yellow-200; }
+.niche-education { @apply bg-yellow-100 text-yellow-700 border-yellow-300; }
+.niche-technology { @apply bg-amber-50 text-amber-700 border-amber-200; }
+.niche-default { @apply bg-yellow-100 text-yellow-700 border-yellow-300; }
+@keyframes slowSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: slowSpin 8s linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0px) scale(1); opacity: 0.4; }
+  50% { transform: translateY(-25px) scale(1.1); opacity: 0.7; }
+  100% { transform: translateY(0px) scale(1); opacity: 0.4; }
+}
+
+.animate-float {
+  animation: floatUp 6s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+.animate-glow {
+  animation: glowPulse 3s ease-in-out infinite;
+}
+@keyframes float {
+  0% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-25px) scale(1.1); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes spinSlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 10s linear infinite;
+}
+
+@keyframes glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.animate-glow {
+  animation: glow 2.5s ease-in-out infinite;
+}
+.perspective-container {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
